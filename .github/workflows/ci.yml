@@ -25,6 +25,10 @@ jobs:
         run: npm ci
 
       - name: Run server and client tests
+        env:
+          GEMINI_API_KEY: test-gemini-key
+          OPENROUTER_API_KEY: test-openrouter-key
+          JWT_SECRET: test-jwt-secret
         run: npm test
 
       - name: Build client
