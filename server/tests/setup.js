@@ -4,7 +4,9 @@ import mongoose from 'mongoose';
 let mongoServer;
 
 export async function connectTestDb() {
-  mongoServer = await MongoMemoryServer.create();
+  mongoServer = await MongoMemoryServer.create({
+    instance: { launchTimeout: 60000 },
+  });
   const uri = mongoServer.getUri();
   await mongoose.connect(uri);
 }
